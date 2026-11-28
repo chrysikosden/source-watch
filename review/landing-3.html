@@ -7,7 +7,7 @@
 <script defer src="landing-3-feed-demos.js?rev=clip-rotation-20261128"></script>
 <link rel="icon" href="tubeunpack-icon.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="intro22.css"><link rel="stylesheet" href="unpack23.css"><link rel="stylesheet" href="cinema-controls.css"><link rel="stylesheet" href="landing-3.css">
 <script defer src="studio-assets.js"></script><script defer src="studio.js"></script><script defer src="landing-3.js?rev=clip-rotation-20261128"></script><script defer src="landing-3-intro.js"></script><script defer src="landing-controls.js"></script><script defer src="landing-3-routes.js"></script>
-<link rel="stylesheet" href="landing-3-viewer.css?rev=clip-rotation-20261128">
+<link rel="stylesheet" href="landing-3-viewer.css?rev=beta67-downloads">
 </head>
 <body data-version="37" data-series="3">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +19,7 @@
  <div><p class="kicker">Your sources. Your questions.</p><h1 id="title">A research workspace for <em>YouTube.</em></h1>
  <p class="hook">A useful video should lead to an answer you can check, not a pile of forgotten tabs.</p>
  <p class="lede">Go deep on one video or investigate a question across several. Trace each claim back to the speaker’s words, compare the evidence, and keep a record of how you reached your conclusion.</p>
- <div class="actions"><a class="studio-film-link button" href="#film"><span aria-hidden="true">▶</span> Watch the walkthrough</a><a href="#download">Windows beta download</a></div></div>
+ <div class="actions"><a class="studio-film-link button" href="#film"><span aria-hidden="true">▶</span> Watch the walkthrough</a><a href="#download">Download the beta</a></div></div>
  <div class="film-side"><section id="film" class="film-card" aria-label="Complete walkthrough"><div class="film-bar"><span><b></b> FILM &nbsp;/&nbsp; A QUESTION ABOUT VIENNA</span><span>09:45 &nbsp; / &nbsp; EN · CC</span></div><div class="film-screen"><video playsinline preload="none" controls poster="latest-videos-v3-poster.jpg" src="landing-media/walkthrough.mp4" aria-label="TubeUnpack narrated walkthrough"></video><button class="film-cover" type="button" aria-label="Play full walkthrough"><span>▶</span></button></div><div class="review-film-actions"><button type="button" data-full-cinema>Play full screen</button><button type="button" data-replay-film>Replay opening</button><button type="button" data-cc aria-pressed="true">CC on</button></div><div class="film-bottom"><strong>The Vienna research project</strong><details><summary>Chapters</summary><div><button data-time="0">0:00 · Follow the Vienna research project</button><button data-time="241.04166666666666">4:01 · Explore other ways to discover</button><button data-time="305.1666666666667">5:05 · Set up your channels and browse your way</button><button data-time="477">7:57 · Appearance practical notes and privacy</button></div></details></div></section><p class="film-caption">How does Vienna keep housing affordable? Follow that question from one Money &amp; Macro video to three sources and a saved investigation.</p></div>
 </section>
 <button id="open-intro" type="button" hidden tabindex="-1" aria-hidden="true">Replay opening</button>
@@ -91,10 +91,32 @@
  <div><dl><dt>What reaches YouTube?</dt><dd>Public feeds, thumbnails and playback still contact YouTube, even without signing in. Connecting an account also enables subscription import and playlist actions.</dd>
  <dt>What reaches your AI assistant?</dt><dd>The material you choose to paste. Opening your assistant doesn’t send the transcript, and TubeUnpack doesn’t collect the answer from your chat.</dd>
  <dt>Where do backups go?</dt><dd>Export a local copy, or connect your own Google Drive separately. Drive backup is optional.</dd></dl><a href="guides/privacy.html">Read the privacy and backup guide</a></div></div></section>
-<section id="beta" class="width block beta"><div><p class="kicker">Invited Windows beta · 64-bit</p><h2>Bring a question of your own.</h2>
- <p>Try it with a channel you know and a claim you want to check. Start without signing in, or connect an eligible Google account to review your subscriptions.</p></div>
- <div class="tester" id="download"><p class="kicker">Download · Windows 10 / 11 · x64</p><h3>TubeUnpack for Windows</h3><p id="download-status">Public download is not open yet. If you’ve been invited to test, use the installer supplied with your invitation.</p>
- <div class="download-actions" aria-describedby="download-status"><button type="button" disabled>Download Windows installer</button><button type="button" disabled>Download checksum</button></div><a href="guides/tester-checklist.html">Earlier tester checklist</a> · <a href="guides/getting-started.html">Earlier first-run guide</a></div></section>
+<section id="beta" class="width block beta-download" aria-labelledby="download-title">
+ <header id="download" class="download-header">
+  <div><p class="kicker">Public test build · 4.0.0-beta.67</p><h2 id="download-title">Bring a question of your own.</h2></div>
+  <p>Download TubeUnpack for Windows or Linux. Start without signing in, or connect YouTube with an eligible Google test account to import your subscriptions.</p>
+ </header>
+ <div class="platform-downloads">
+  <article class="platform-card" aria-labelledby="download-windows-title">
+   <h3 id="download-windows-title">Windows</h3><p class="platform-spec">Windows 10 / 11 · x64 · EXE · 24.5 MiB</p>
+   <a class="platform-cta" href="https://github.com/chrysikosden/source-watch/releases/download/v4.0.0-beta.67/TubeUnpack-4.0.0-beta.67-windows-x64-setup.exe">Download for Windows</a>
+   <p>Open the setup file and follow the installer. This test build is unsigned, so Windows may display an unknown-publisher warning.</p>
+  </article>
+  <article class="platform-card" aria-labelledby="download-linux-title">
+   <h3 id="download-linux-title">Linux</h3><p class="platform-spec">Ubuntu 24.04 · x64 · DEB · 29.8 MiB</p>
+   <a class="platform-cta" href="https://github.com/chrysikosden/source-watch/releases/download/v4.0.0-beta.67/TubeUnpack-4.0.0-beta.67-linux-x64.deb">Download for Ubuntu</a>
+   <p>Open the DEB with your package installer, or use <code>apt</code> from the download folder. Other distributions haven’t been verified.</p>
+   <details class="linux-command"><summary>Show the install command</summary><pre><code>sudo apt install ./TubeUnpack-4.0.0-beta.67-linux-x64.deb</code></pre></details>
+  </article>
+ </div>
+ <div class="download-meta">
+  <details class="installer-checksums"><summary>Verify the installers (SHA-256)</summary><dl>
+   <dt>Windows setup EXE</dt><dd><code>b10d120e33e489340bc7871e227986ad228025e5a38150ec6b8b9e0033a3bab2</code></dd>
+   <dt>Ubuntu DEB</dt><dd><code>381d59f8851b333e61cb3aafc3d59ea8a213c336c80c5e9657cf524db62c6b83</code></dd>
+  </dl></details>
+  <a href="https://github.com/chrysikosden/source-watch/releases/tag/v4.0.0-beta.67">View this beta on GitHub</a>
+ </div>
+</section>
 </main><footer class="width foot"><img src="tubeunpack-logo.svg" alt="TubeUnpack"><a href="#main">Back to top</a></footer>
 <dialog id="intro" aria-labelledby="intro-title"><div class="cin-controls"><strong id="intro-title">The Vienna research project</strong><span>TubeUnpack · 9:45</span><select class="cin-edition" aria-label="Compare website versions"><option value="landing-1.html">Version 1</option><option value="landing-2.html">Version 2</option><option value="landing-3.html" selected>Version 3</option><option value="landing-archive.html">All previous versions</option></select><button type="button" data-full-cinema>Play full screen</button><button type="button" data-cc aria-pressed="true">CC on</button><button data-sound type="button">Turn sound on</button><button type="button" data-dismiss autofocus>Continue to site ×</button></div><div class="cin-stage"><div class="cin-screen"><div class="cin-slot"></div><div aria-hidden="true" class="film-fold"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div></div><div class="pack" aria-hidden="true"><img class="piece face" src="unpack-face.svg" alt=""><img class="piece edge" src="unpack-edge.svg" alt=""><img class="piece play" src="unpack-play.svg" alt=""></div></div></dialog>
 </body></html>
