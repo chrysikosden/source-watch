@@ -1,0 +1,57 @@
+/* V3 demonstration deck: a single 16:9 stage that does not move when a clip changes. */
+/* Shared gutters, then a label row above the aligned headline and explanation. */
+.width,.mast.width,.opening.width,.research>.width{width:min(94%,1560px)}
+.aligned-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:.7rem clamp(24px,5vw,86px)}
+.aligned-copy>.kicker{grid-column:1/-1;margin:0}
+.aligned-copy>*{min-width:0}
+.chapter .chapter-intro{margin-bottom:1.5rem}
+.chapter-intro h3{font-size:clamp(1.6rem,2.75vw,2.65rem);max-width:25ch}
+.chapter-intro .aligned-text{color:var(--muted);max-width:62ch}
+.chapter-extra{color:var(--muted);max-width:72ch;margin-top:.9rem}
+.demo-deck{min-width:0}.demo-picker{margin-bottom:.72rem}
+.picker-label{font-size:.875rem;font-weight:700;color:var(--ink);margin:0 0 .45rem}.picker-label span{margin-left:.4rem;font-weight:400;color:var(--muted)}
+.chapter .demo-picks{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .35rem;margin:0}
+.chapter .demo-picks button{display:inline-flex;flex-direction:row;align-items:center;gap:.5em;min-height:40px;font:600 .94rem/1.3 system-ui;color:#205b4e;border:1px solid transparent;border-radius:6px;background:transparent;padding:.48rem .72rem;box-shadow:none}
+.chapter .demo-picks button::before{content:"";width:.5em;height:.62em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);flex:none}
+.chapter .demo-picks button:hover{background:#e4eee8}.chapter .demo-picks [aria-pressed="true"]{color:#fff;background:#12533f}.chapter .demo-picks [aria-pressed="true"]:hover{background:#12533f}
+.media-stack .original,.media-stack .clip-shell{position:relative;border:0;border-radius:9px;background:#0b1011;overflow:hidden;padding:0}
+.media-stack .machine{min-height:0}.media-stack .demo-window{width:100%;aspect-ratio:16/9;margin:0}
+.media-stack .demo-heading,.chapter .original figcaption{position:absolute;width:1px;height:1px;min-height:0;max-height:1px;overflow:hidden;padding:0;margin:0;clip-path:inset(50%);border:0}
+.chapter .clip-note{margin:.55rem 0 0;font-size:.94rem;color:var(--muted)}
+.media-stack .demo-controls{position:absolute;z-index:5;inset:auto 0 0;display:flex;align-items:center;gap:4px;flex-wrap:nowrap;padding:16px 8px 6px;background:linear-gradient(transparent,#06100ddc 50%);transition:opacity .16s;pointer-events:none}
+.chapter .demo-controls button{pointer-events:auto}.chapter .demo-controls [data-icon]{display:inline-grid;place-items:center;min-width:40px;height:40px;border:0;color:white;background:transparent;border-radius:5px;padding:0;font-size:0}
+.chapter .demo-controls [data-icon]::before{content:"";width:18px;height:18px;background:currentColor;mask:var(--icon) center/contain no-repeat}
+.chapter .demo-controls [data-icon]:hover,.chapter .demo-controls [data-icon]:focus-visible{background:#ffffff30}
+.chapter [data-icon="full"],.chapter [data-icon="exit"]{margin-left:auto}.chapter .demo-durations{margin-left:.4rem;background:#11231ee0;align-self:center}.chapter .demo-durations button{background:transparent;font-size:.8rem;padding:3px 8px;border:0}.chapter .demo-durations button[aria-pressed=true]{background:#ceecdc;color:#103a2b}
+.media-stack .demo-progress{position:absolute;z-index:6;inset:auto 0 0;height:2px}
+@media(hover:hover) and (pointer:fine){.media-stack [data-playing=true]:not(:hover):not(:focus-within) .demo-controls{opacity:0}.media-stack .demo-controls:focus-within{opacity:1}}
+.chapter .original:fullscreen,.chapter .clip-shell:fullscreen{width:100vw;height:100vh;border-radius:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.chapter .original:fullscreen figure,.chapter .original:fullscreen .demo-window,.chapter .clip-shell:fullscreen .demo-window{width:min(100vw,calc(100vh * 16 / 9));max-height:100vh;margin:0}
+.tester .download-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.download-actions button:disabled{border:1px solid #b2c5bc;color:#43554b;background:#e5ebe6;font:650 .94rem/1.4 system-ui;padding:.65rem .85rem;border-radius:6px;cursor:not-allowed}.download-actions button:disabled+button{background:#fff}
+@media(max-width:760px){.aligned-copy{grid-template-columns:minmax(0,1fr);row-gap:.65rem}.chapter-intro h3{max-width:30ch}.chapter .demo-picks button{font-size:.875rem}.chapter .clip-note{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){.media-stack .demo-controls{transition:none}}
+.picker-header{display:flex;justify-content:space-between;align-items:baseline;gap:.35rem 1rem;flex-wrap:wrap}
+.restart-sequence{min-height:36px;padding:.25rem .15rem;border:0;background:none;color:var(--green);font-size:.875rem;font-weight:630;text-decoration:underline;text-underline-offset:.22em}
+.chapter .media-stack:fullscreen{width:100vw;height:100vh;background:#0b1011;display:grid;place-items:center}
+.chapter .media-stack:fullscreen :is(.original,.machine,.clip-shell,.demo-window){width:min(100vw,calc(100vh * 16 / 9));border-radius:0}
+@media(prefers-reduced-motion:reduce){.rotation-hint{display:none}}
+
+/* The beta download is one choice between two verified packages. */
+.beta-download{border-top:1px solid var(--line)}
+.download-header{margin-bottom:1.7rem;scroll-margin-top:1rem}
+.download-header>.aligned-text,.platform-card>p{color:var(--muted);max-width:56ch}
+.platform-downloads{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
+.platform-card{min-width:0;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.6vw,36px);background:var(--wash)}
+.platform-card .platform-spec{margin-top:.45rem;font-size:.9rem}
+.platform-cta{display:inline-flex;align-items:center;min-height:44px;margin:1.1rem 0 .85rem;padding:.62rem 1rem;border-radius:6px;background:#13674f;color:#fff;text-decoration:none;font-weight:680}
+.platform-cta:hover{background:#0d503d}
+.linux-command{margin-top:.6rem}.linux-command summary,.installer-checksums summary{color:var(--green);font-weight:630}
+.linux-command pre{margin:.55rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.download-meta{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.25rem;font-size:.94rem}
+.installer-checksums{min-width:0;max-width:100%}.installer-checksums dl{margin-top:.5rem}.installer-checksums dt{font-weight:650}.installer-checksums dd{margin:0 0 .45rem;overflow-wrap:anywhere}
+@media(max-width:760px){.platform-downloads{grid-template-columns:minmax(0,1fr)}}
+.chapter [data-icon="play"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22white%22%20stroke%3D%22none%22%20d%3D%22M7%204.5v15l12-7.5z%22%2F%3E%3C%2Fsvg%3E")}
+.chapter [data-icon="pause"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22white%22%20stroke%3D%22none%22%20d%3D%22M6%204h4v16H6zm8%200h4v16h-4z%22%2F%3E%3C%2Fsvg%3E")}
+.chapter [data-icon="replay"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010a9%209%200%201%201%202%208M3%204v6h6%22%2F%3E%3C%2Fsvg%3E")}
+.chapter [data-icon="full"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209V3h6m6%200h6v6m0%206v6h-6m-6%200H3v-6%22%2F%3E%3C%2Fsvg%3E")}
+.chapter [data-icon="exit"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203v6H3m12-6v6h6m0%206h-6v6M9%2021v-6H3%22%2F%3E%3C%2Fsvg%3E")}
